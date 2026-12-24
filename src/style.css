@@ -72,7 +72,7 @@
 @keyframes cat-full-stretch{0%{transform:translate(18px,5px) scaleX(.82)}35%{transform:translate(-5px,9px) scaleX(1.12) scaleY(.91)}75%{transform:translate(-10px,2px) scaleX(1.06)}100%{transform:none}}
 @keyframes cat-crouch{0%{transform:translateX(-15px)}35%,75%{transform:translate(7px,14px) rotate(3deg)}55%{transform:translate(7px,20px) rotate(5deg)}100%{transform:none}}
 /* Larger keepsake cards and paper notes. KaiTi is installed on this computer. */
-.moments{zoom:1.5}
+.moments{zoom:.9}
 .modal{zoom:1.25;width:min(450px,calc(80vw - 32px));max-height:76vh}
 .food-blessing,.handwritten,.gift-message{font-family:'KaiTi','STKaiti',cursive;font-weight:400;font-size:21px;line-height:1.65;white-space:pre-line}
 .gift-message,.pinned-note{background:#f1dfb8;color:#654c3e;border:0;border-radius:2px;box-shadow:2px 4px 9px #57402b24;padding:14px 17px}
@@ -87,8 +87,8 @@
 .return-view{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);z-index:4}
 .flying #scene{cursor:progress!important}
 .flying .moments{opacity:.65;transition:opacity .3s}
-@media(max-width:1050px){.moments{zoom:1.2}.return-view{bottom:190px}}
-@media(max-width:650px){.moments{zoom:1.1}.modal{zoom:1.1;width:calc(90vw - 30px);max-height:85vh}.paperclip{top:75px}.return-view{bottom:175px}}
+@media(max-width:1050px){.moments{zoom:.72}.return-view{bottom:190px}}
+@media(max-width:650px){.moments{zoom:.66}.modal{zoom:1.1;width:calc(90vw - 30px);max-height:85vh}.paperclip{top:75px}.return-view{bottom:175px}}
 @media(prefers-reduced-motion:reduce){.flying .moments{transition:none}}
 .note-citation{display:block;font-size:.666667em;text-align:right;margin-top:.55em;line-height:1.6;white-space:normal}
 .note-sentence{display:block}
