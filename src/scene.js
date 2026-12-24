@@ -711,7 +711,7 @@ export function createHouse(scene){
     line(fork,[0,.014,.115],[0,.014,-.035],.011,brass);
     box(fork,.082,.018,.047,0,.012,-.055,brass,.006);
     for (const tine of [-.028,0,.028]) line(fork,[tine,.013,-.051],[tine,.013,-.13],.007,brass);
-    register(fork,'今天吃什么 · 叉子',()=> 'food');
+    register(fork,'今天吃什么',()=> 'food');
   }
   for (const [x,z,angle] of [[-1.95,0,-Math.PI/2],[1.95,0,Math.PI/2],[-.61,-1.11,Math.PI],[.61,-1.11,Math.PI]]) {
     const chair = new THREE.Group();
@@ -762,7 +762,7 @@ export function createHouse(scene){
       const fork = sourcePart(model,id);
       const area = box(fork,.36,.08,.095,0,.018,0,new THREE.MeshBasicMaterial({visible:false}),0);
       area.castShadow = false;
-      register(fork,'今天吃什么 · 叉子',()=> 'food');
+      register(fork,'今天吃什么',()=> 'food');
     }
     for(const fork of placeholderForks) interactives.splice(interactives.indexOf(fork),1);
     root.remove(table);
@@ -774,7 +774,7 @@ export function createHouse(scene){
   const rug=new THREE.Mesh(new THREE.CylinderGeometry(1.48,1.48,.035,48),mat('#b49a72',.98));rug.position.set(3.82,.7,4.76);root.add(rug);for(let i=0;i<6;i++){const ring=new THREE.Mesh(new THREE.RingGeometry(.45+i*.18,.46+i*.18,48),mat('#9e815d'));ring.rotation.x=-Math.PI/2;ring.position.set(3.82,.728+i*.001,4.76);root.add(ring)}
   const cabinet=new THREE.Group();cabinet.position.set(3.52,.68,2.68);cabinet.scale.setScalar(1.2);root.add(cabinet);box(cabinet,2.7,.13,.88,0,1.25,0,coatedPine,.03);for(const x of [-1.27,0,1.27])box(cabinet,.1,1.2,.82,x,.64,0,coatedPine,.015);box(cabinet,2.7,.08,.82,0,.12,0,coatedPine,.015);for(let i=0;i<13;i++)box(cabinet,.035,.65,.58,.38+i*.07,.59,0,mat(['#6d4839','#bb8f64','#455b5b'][i%3]),.004);
   for(const z of [3.65,4.89]){const candleGlow=new THREE.PointLight('#ffb36a',.43,1.35,2);candleGlow.position.set(-3.12,2.23,z);root.add(candleGlow)}
-  const player=new THREE.Group();player.position.set(0,1.41,.10);player.scale.setScalar(.8);cabinet.add(player);box(player,1.12,.20,.77,0,0,0,oak,.025);box(player,1.0,.14,.035,0,-.015,.39,mat('#533729',.7),.006);const grill=box(player,.46,.078,.007,-.25,-.02,.412,mat('#292521',.9),.002);for(const x of [.18,.38]){const knob=cyl(player,.055,.055,.028,x,-.015,.422,brass);knob.rotation.x=Math.PI/2}const disc=cyl(player,.31,.31,.023,-.13,.125,-.03,mat('#181b1d',.3),48);cyl(player,.09,.09,.024,-.13,.14,-.03,mat('#607e72',.46));line(player,[.39,.13,-.22],[.09,.15,.03],.012,mat('#303036',.4));const lidMat=new THREE.MeshPhysicalMaterial({color:'#151a1e',roughness:.16,metalness:0,transparent:true,opacity:.38,depthWrite:false,side:THREE.DoubleSide});box(player,1.13,.02,.77,0,.56,-.09,lidMat,.005).rotation.x=-.26;for(const x of [-.55,.55])line(player,[x,.12,-.38],[x,.55,-.47],.012,lidMat);register(player,'打开唱片机',()=> 'music');
+  const player=new THREE.Group();player.position.set(0,1.41,.10);player.scale.setScalar(.8);cabinet.add(player);box(player,1.12,.20,.77,0,0,0,oak,.025);box(player,1.0,.14,.035,0,-.015,.39,mat('#533729',.7),.006);const grill=box(player,.46,.078,.007,-.25,-.02,.412,mat('#292521',.9),.002);for(const x of [.18,.38]){const knob=cyl(player,.055,.055,.028,x,-.015,.422,brass);knob.rotation.x=Math.PI/2}const disc=cyl(player,.31,.31,.023,-.13,.125,-.03,mat('#181b1d',.3),48);cyl(player,.09,.09,.024,-.13,.14,-.03,mat('#607e72',.46));line(player,[.39,.13,-.22],[.09,.15,.03],.012,mat('#303036',.4));const lidMat=new THREE.MeshPhysicalMaterial({color:'#151a1e',roughness:.16,metalness:0,transparent:true,opacity:.38,depthWrite:false,side:THREE.DoubleSide});box(player,1.13,.02,.77,0,.56,-.09,lidMat,.005).rotation.x=-.26;for(const x of [-.55,.55])line(player,[x,.12,-.38],[x,.55,-.47],.012,lidMat);
   const speakerMaterial = mat('#252627',.81);
   const speakerCone = mat('#18191b',.85);
   for(const x of [-.91,.91]){
