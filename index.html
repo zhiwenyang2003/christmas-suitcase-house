@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>冬日旅行箱 · 圣诞小屋</title>
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene" aria-label="可旋转的圣诞旅行箱小屋"></canvas>
+    <header class="brand"><span class="brand-star">✦</span><div><strong>冬日旅行箱</strong><small>A CHRISTMAS SUITCASE HOUSE</small></div></header>
+    <nav class="moments" aria-label="小屋互动关卡">
+      <h2>小关卡 <span>little moments</span></h2>
+      <div class="moment-list">
+        <button class="moment-card" data-moment="food"><em>menu</em><span>今天吃什么</span></button>
+        <button class="moment-card" data-moment="cat"><em>meow</em><span>陪小猫玩</span></button>
+        <button class="moment-card" data-moment="photo"><em>photo</em><span>照片墙</span></button>
+        <button class="moment-card" data-moment="drink"><em>cocoa</em><span>调杯热饮</span></button>
+        <button class="moment-card" data-moment="gift"><em>wish</em><span>拆礼物</span></button>
+        <button class="moment-card" data-moment="glow"><em>glow</em><span>夜光摆件</span></button>
+      </div>
+    </nav>
+    <div class="top-controls">
+      <button id="light-toggle" class="pill" aria-pressed="true">☀ 开灯</button>
+      <button id="snow-toggle" class="pill" aria-pressed="false">❄ 下雪</button>
+    </div>
+    <div class="scene-hint">拖动旋转 · 滚轮放大鼠标所指处 · 右键平移</div>
+    <div id="hover-label" class="hover-label" hidden></div>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <div id="asset-status" class="asset-status" role="status">正在准备小屋…</div>
+    <div id="modal-backdrop" class="modal-backdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button id="modal-close" class="close" aria-label="关闭">×</button><div id="modal-body"></div></section></div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

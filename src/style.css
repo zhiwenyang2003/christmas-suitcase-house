@@ -1,0 +1,151 @@
+@font-face{font-family:'Alibaba PuHuiTi 2.0';src:url('/fonts/AlibabaPuHuiTi2-Heavy.otf') format('opentype');font-style:normal;font-weight:700;font-display:swap}
+:root{font-family:'DM Sans',sans-serif;color:#f8efe2;background:#e9e0d1}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}#app{position:relative;width:100vw;height:100vh;min-height:560px;overflow:hidden;background:radial-gradient(circle at 50% 38%,#fffaf0 0,#e8dfcf 68%,#d5c8b7 100%)}#scene{display:block;width:100%;height:100%;touch-action:none}.brand{position:absolute;top:27px;left:31px;display:flex;gap:11px;align-items:center;color:#3e2c26;pointer-events:none}.brand-star{font-size:28px;color:#ba7e40}.brand strong{display:block;font:700 20px 'Noto Serif SC',serif;letter-spacing:.13em}.brand small{font-size:9px;letter-spacing:.2em;color:#8d7562}.top-controls{position:absolute;top:26px;right:31px;display:flex;gap:9px}.pill{border:1px solid #aa8b66;background:rgba(255,249,238,.85);color:#574034;border-radius:999px;padding:9px 15px;cursor:pointer;box-shadow:0 6px 18px #72533d20;backdrop-filter:blur(10px)}.pill:hover,.pill[aria-pressed=true]{background:#603d2e;color:#fff8e7}.scene-hint{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);color:#725f51;font-size:12px;letter-spacing:.15em;background:#fff8eea8;padding:9px 16px;border-radius:999px;white-space:nowrap}.hover-label{position:absolute;z-index:3;pointer-events:none;background:#372a25ed;color:#fff9eb;padding:7px 11px;border-radius:7px;font-size:12px;box-shadow:0 4px 12px #0003}.toast{position:absolute;bottom:72px;left:50%;transform:translateX(-50%);z-index:5;background:#3d3028;color:white;padding:9px 16px;border-radius:9px;font-size:13px}.modal-backdrop{position:absolute;inset:0;z-index:10;background:#241a18a3;display:grid;place-items:center;padding:20px;backdrop-filter:blur(5px)}[hidden]{display:none!important}.modal{position:relative;width:min(450px,100%);max-height:90vh;overflow:auto;border:1px solid #b39a78;border-radius:18px;background:#fff8ea;color:#453129;padding:27px 29px;box-shadow:0 28px 90px #180f0c80}.modal h2{font:700 26px 'Noto Serif SC',serif;margin:3px 0 15px}.modal p{line-height:1.7}.modal .eyebrow{font-size:10px;color:#a46b47;letter-spacing:.22em;font-weight:700}.close{position:absolute;right:17px;top:12px;background:none;border:0;font-size:26px;color:#7a6557;cursor:pointer}.action,.choice{border:0;border-radius:9px;background:#684636;color:#fff9ed;padding:10px 15px;cursor:pointer}.action:hover,.choice:hover{background:#916343}.choice{background:#e9dcc9;color:#49362d}.choice.active{background:#684636;color:#fff}.choices{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 18px}.form-row{margin:14px 0}.form-row label{display:block;font-weight:700;font-size:13px;margin-bottom:6px}.form-row select{width:100%;padding:9px;border:1px solid #c4ad8c;border-radius:8px;background:white;color:#453129}.preview{width:100%;aspect-ratio:4/3;object-fit:cover;border:9px solid white;box-shadow:0 4px 15px #0002;margin:3px 0 15px;background:#d3c0a1}.photo-placeholder,.gift-placeholder{display:grid;place-items:center;background:linear-gradient(135deg,#bbd1ca,#e1cbb7);color:#775f56;font:700 32px 'Noto Serif SC',serif}.gift-placeholder{aspect-ratio:4/3;border-radius:10px;margin:10px 0 18px}.hint{font-size:12px;color:#866d5d}.music-frame{width:100%;height:300px;border:0;border-radius:10px;background:#eee2d3}.gift-message{padding:14px;border:1px solid #decab0;border-radius:10px;background:#fffdf7;font-family:'Noto Serif SC',serif}.photo-placeholder.preview{font-size:40px}@media(max-width:650px){.brand{top:17px;left:16px}.brand strong{font-size:16px}.brand small{font-size:7px}.top-controls{right:12px;top:68px}.pill{font-size:12px;padding:7px 10px}.scene-hint{bottom:13px;font-size:10px}}
+
+/* Left hand interaction cards, inspired by the reference's small white tags. */
+.moments{position:absolute;z-index:2;left:30px;top:50%;transform:translateY(-43%);width:286px;color:#47372e;font-family:'Alibaba PuHuiTi 2.0','阿里巴巴普惠体 2.0','Microsoft YaHei',sans-serif}
+.moments h2{margin:0 0 13px 7px;font-size:23px;font-weight:700;letter-spacing:.12em;text-shadow:0 1px 3px #fff}
+.moments h2 span{display:block;margin-top:1px;color:#927c6b;font:normal 20px 'Segoe Script','Brush Script MT',cursive;letter-spacing:0}
+.moment-list{display:flex;flex-wrap:wrap;gap:8px}
+.moment-card{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:5px 12px;border:1px solid #b7aa98;border-radius:999px;background:rgba(255,253,247,.94);color:#2f2925;box-shadow:0 3px 9px #3b281d22;cursor:pointer;white-space:nowrap;transition:transform .16s,box-shadow .16s,background .16s}
+.moment-card em{font:normal 17px 'Segoe Script','Brush Script MT',cursive;color:#66819a;line-height:1}
+.moment-card span{font-size:13px;font-weight:700;letter-spacing:.025em}
+.moment-card:hover,.moment-card:focus-visible{transform:translateY(-2px);background:#fff;box-shadow:0 7px 15px #3b281d30;outline:2px solid #c7a978;outline-offset:2px}
+@media(max-width:1050px){.moments{left:16px;top:auto;bottom:60px;transform:none;width:min(530px,calc(100% - 32px))}.moments h2{font-size:17px;margin-bottom:6px}.moments h2 span{display:inline;margin-left:8px;font-size:15px}.moment-list{gap:5px}.moment-card{min-height:30px;padding:3px 9px}.moment-card em{font-size:14px}.moment-card span{font-size:11px}}
+@media(max-width:650px){.moments{bottom:55px}.scene-hint{display:none}.moment-list{max-height:96px;overflow:auto}}
+.moments{width:390px}
+.moments h2{font-size:30px;text-shadow:none}
+.moments h2 span{font-size:25px}
+.moment-list{gap:11px}
+.moment-card{min-height:47px;padding:8px 17px;gap:9px}
+.moment-card em{font-size:23px}
+.moment-card span{font-size:18px}
+.night-mode .moments h2,.night-mode .moments h2 span{color:#fff;text-shadow:none;filter:none}
+.night-mode .brand strong,.night-mode .brand small{color:#fff;text-shadow:none}
+.night-mode .moment-card{background:rgba(48,49,52,.92);border-color:#a4a7aa;color:#fff;box-shadow:none}
+.night-mode .moment-card em{color:#e7ebf3}
+.food-gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:12px;touch-action:pan-x}
+.food-gallery::-webkit-scrollbar{display:none}
+.food-slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/3;background:#eee5d8}
+.food-slide img{display:block;width:100%;height:100%;object-fit:cover}
+.food-gallery-nav{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:9px;color:#665246}
+.food-gallery-nav button{border:0;background:#e9dcc9;border-radius:50%;width:35px;height:35px;cursor:pointer;color:#4b362b;font-size:26px;line-height:1}
+.food-blessing{text-align:center;color:#6e5148;font-family:'Alibaba PuHuiTi 2.0','Microsoft YaHei',sans-serif;font-weight:700}
+@media(max-width:1050px){.moments{width:min(600px,calc(100% - 32px))}.moments h2{font-size:20px}.moments h2 span{font-size:17px}.moment-list{gap:6px}.moment-card{min-height:33px;padding:4px 10px}.moment-card em{font-size:16px}.moment-card span{font-size:12px}}
+.music-frame{display:block;width:100%;height:106px;background:#fff;border:0;border-radius:8px}
+.track-list,.cat-actions,.photo-navigation{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.cat-stage{position:relative;width:min(100%,330px);height:315px;margin:12px auto;overflow:hidden;border-radius:18px;background:#d9cdbc}
+.cat-illustration{display:block;width:100%;height:100%}
+.cat-illustration .cat-head,.cat-illustration .cat-tail,.cat-illustration .cat-front-paw,.cat-illustration .cat-right-paw,.cat-illustration .cat-body,.cat-illustration .cat-eyes{transform-box:fill-box;transform-origin:center}
+.cat-illustration .cat-tail{transform-origin:15% 80%;animation:tail-wag 2.2s ease-in-out infinite alternate}
+.cat-illustration .cat-eyes{animation:cat-blink 5s ease-in-out infinite}
+.cat-illustration .cat-hat{display:none}.cat-stage.wearing-hat .cat-hat{display:block}
+.cat-illustration .cat-heart,.cat-illustration .cat-food-drop{opacity:0}
+.cat-stage.petting .cat-head{animation:head-nuzzle .7s ease-in-out 2}
+.cat-stage.petting .cat-heart{animation:cat-heart 1.4s ease-out 1}
+.cat-stage.stretching .cat-body{animation:body-stretch 1.3s ease-in-out 1}
+.cat-stage.stretching .cat-front-paw{animation:paw-stretch 1.3s ease-in-out 1}
+.cat-stage.stretching .cat-right-paw{animation:paw-stretch 1.3s ease-in-out 1 .08s}
+.cat-stage.feeding .cat-food-drop{animation:kibble-fall 1.7s ease-in 1}
+.cat-stage.feeding .cat-head{animation:head-feed 1.7s ease-in-out 1}
+.cat-stage.feeding .cat-front-paw{animation:paw-feed 1.7s ease-in-out 1}
+@keyframes tail-wag{from{transform:rotate(-9deg)}to{transform:rotate(12deg)}}
+@keyframes cat-blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}
+@keyframes head-nuzzle{50%{transform:translate(8px,-5px) rotate(7deg)}}
+@keyframes body-stretch{50%{transform:scaleX(1.15) scaleY(.82) translateY(15px)}}
+@keyframes paw-stretch{50%{transform:translate(3px,19px) rotate(10deg)}}
+@keyframes head-feed{42%,70%{transform:translate(55px,65px) rotate(18deg)}}
+@keyframes paw-feed{42%,70%{transform:translateX(25px)}}
+@keyframes kibble-fall{0%{opacity:0;transform:translateY(-55px)}20%,65%{opacity:1}85%,100%{opacity:0;transform:translateY(43px)}}
+@keyframes cat-heart{25%{opacity:1;transform:translateY(-15px)}100%{opacity:0;transform:translateY(-55px)}}
+.photo-navigation{justify-content:space-between}.photo-navigation button{font-size:12px}
+.photo-note{margin:10px 0;padding:13px 17px;min-height:52px;background:#f2dfaf;color:#6b503f;transform:rotate(-1.5deg);font:20px 'KaiTi','STKaiti','Segoe Print',cursive;box-shadow:2px 4px 8px #0002}
+/* Whole-pose animation: silhouettes change rather than isolated body parts wobbling. */
+.cat-illustration .cat-pose{opacity:0;transform-box:fill-box;transform-origin:center;transition:opacity .14s}
+.cat-illustration .pose-idle{opacity:1;animation:cat-breathe 2.8s ease-in-out infinite}
+.cat-stage.petting .pose-idle,.cat-stage.stretching .pose-idle,.cat-stage.feeding .pose-idle{opacity:0}
+.cat-stage.petting .pose-pet{opacity:1;animation:cat-roll 2.1s ease-in-out 1}
+.cat-stage.stretching .pose-stretch{opacity:1;animation:cat-full-stretch 2.1s ease-in-out 1}
+.cat-stage.feeding .pose-feed{opacity:1;animation:cat-crouch 2.1s ease-in-out 1}
+.cat-stage.petting .pose-pet,.cat-stage.stretching .pose-stretch,.cat-stage.feeding .pose-feed{transition:opacity .12s}
+@keyframes cat-breathe{50%{transform:translateY(2px) scaleY(.985)}}
+@keyframes cat-roll{0%{transform:translate(12px,-9px) rotate(-5deg)}40%{transform:translate(0,3px) rotate(4deg)}70%{transform:rotate(-3deg)}100%{transform:none}}
+@keyframes cat-full-stretch{0%{transform:translate(18px,5px) scaleX(.82)}35%{transform:translate(-5px,9px) scaleX(1.12) scaleY(.91)}75%{transform:translate(-10px,2px) scaleX(1.06)}100%{transform:none}}
+@keyframes cat-crouch{0%{transform:translateX(-15px)}35%,75%{transform:translate(7px,14px) rotate(3deg)}55%{transform:translate(7px,20px) rotate(5deg)}100%{transform:none}}
+/* Larger keepsake cards and paper notes. KaiTi is installed on this computer. */
+.moments{zoom:1.5}
+.modal{zoom:1.25;width:min(450px,calc(80vw - 32px));max-height:76vh}
+.food-blessing,.handwritten,.gift-message{font-family:'KaiTi','STKaiti',cursive;font-weight:400;font-size:21px;line-height:1.65;white-space:pre-line}
+.gift-message,.pinned-note{background:#f1dfb8;color:#654c3e;border:0;border-radius:2px;box-shadow:2px 4px 9px #57402b24;padding:14px 17px}
+.gift-message{transform:rotate(-1deg);margin-top:12px}
+.photo-keepsake{position:relative;margin-top:10px}
+.pinned-note{position:relative;transform:rotate(-1deg);margin:0 9px -3px;z-index:1;font-size:19px}
+.paperclip{position:absolute;z-index:2;top:66px;right:20px;width:13px;height:48px;border:2px solid #9c9b98;border-radius:9px;transform:rotate(17deg);box-shadow:1px 1px 2px #0003;pointer-events:none}
+.paperclip:after{content:'';position:absolute;inset:5px 3px 4px -4px;border:2px solid #b3b2ac;border-top:0;border-radius:0 0 7px 7px}
+.photo-original.preview,.modal img.preview{display:block;aspect-ratio:auto;width:auto;max-width:100%;height:auto;max-height:43vh;object-fit:contain;margin:10px auto 15px;background:white}
+.photo-original.preview{border-width:9px 9px 20px}
+.food-slide img{object-fit:contain;background:#eee5d8}
+.return-view{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);z-index:4}
+.flying #scene{cursor:progress!important}
+.flying .moments{opacity:.65;transition:opacity .3s}
+@media(max-width:1050px){.moments{zoom:1.2}.return-view{bottom:190px}}
+@media(max-width:650px){.moments{zoom:1.1}.modal{zoom:1.1;width:calc(90vw - 30px);max-height:85vh}.paperclip{top:75px}.return-view{bottom:175px}}
+@media(prefers-reduced-motion:reduce){.flying .moments{transition:none}}
+.note-citation{display:block;font-size:.666667em;text-align:right;margin-top:.55em;line-height:1.6;white-space:normal}
+.note-sentence{display:block}
+
+/* Hot drink workshop: a layered illustration alongside four independent options. */
+.modal.drink-modal{width:min(800px,calc(80vw - 32px));background:linear-gradient(130deg,#fff9edf5,#eddfccf5);border-color:#d8c7aa;backdrop-filter:blur(20px);padding:25px 26px}
+.drink-modal h2{margin-bottom:13px;font-family:'Alibaba PuHuiTi 2.0','Microsoft YaHei',sans-serif;font-size:25px}
+.drink-workshop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:23px;align-items:start;color:#66483a}
+.drink-preview{position:relative;min-width:0;padding-top:4px;isolation:isolate;align-self:center}
+.drink-preview-halo{position:absolute;z-index:-1;inset:8% 0 17%;border-radius:50%;background:radial-gradient(ellipse,#f4d6a2aa,transparent 70%)}
+.drink-art{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 8px #9c784415)}
+.drink-art [data-drink-layer]{transform-origin:256px 256px}
+.drink-preview-caption{font-family:'KaiTi','STKaiti',cursive;font-size:16px;text-align:center;margin:-11px 0 14px;color:#997257}
+.drink-option-group{border:0;padding:0;margin:0 0 16px;min-width:0}
+.drink-option-group legend{font-size:13px;font-weight:700;margin-bottom:8px;padding:0}
+.drink-option-group legend span{color:#b09068;display:inline-block;margin-right:6px;font:italic 15px Georgia,serif}
+.drink-option-list{display:flex;flex-wrap:wrap;gap:6px}
+.drink-option{display:inline-flex;align-items:center;gap:5px;border:1px solid #d5c4ad;background:#fff9f1b8;border-radius:9px;color:#7b6451;font-size:12px;line-height:1.4;padding:8px 9px;cursor:pointer;transition:background .16s,border-color .16s,box-shadow .16s;min-height:35px}
+.drink-option[aria-pressed=true]{background:#665347;color:#fff8e8;border-color:#665347;box-shadow:0 3px 7px #71533b24}
+.drink-option:hover{border-color:#a78761}.drink-option:focus-visible{outline:2px solid #bc894b;outline-offset:2px}
+.drink-option i{display:block;flex:none;width:10px;height:10px;border-radius:50%;background:var(--swatch);border:1px solid #a98b6e60}
+.drink-bottom{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px dashed #c5ac8c;padding-top:15px;margin-top:6px}
+.drink-bottom>span{font:17px 'KaiTi','STKaiti',cursive;color:#a08061}
+.drink-bottom>div{display:flex;gap:8px}.drink-bottom button{font-size:13px}
+.drink-coaster{position:relative;padding:15px 13px;margin:12px 5px 15px;text-align:center;background:#f8efdc;border:1px dashed #b69c73;border-radius:13px;box-shadow:0 7px 15px #8b6a3d12;animation:drink-coaster-in .4s ease-out}
+.drink-coaster small{font-size:10px;letter-spacing:.12em;color:#ad875b}
+.drink-coaster h3{font-size:16px;line-height:1.6;margin:7px 0;color:#6c4937}
+.drink-coaster p{font:18px/1.6 'KaiTi','STKaiti',cursive;margin:8px 0 0;color:#96704c}
+.drink-steam path{animation:drink-steam-rise 3.6s ease-in-out infinite;opacity:0}
+.drink-steam path:nth-child(2){animation-delay:1.2s}.drink-steam path:nth-child(3){animation-delay:2.4s}
+@keyframes drink-steam-rise{0%{transform:translateY(18px);opacity:0}35%{opacity:.65}100%{transform:translateY(-27px);opacity:0}}
+@keyframes drink-coaster-in{from{opacity:0;transform:translateY(8px) rotate(-2deg)}to{opacity:1;transform:none}}
+@media(max-width:760px){.modal.drink-modal{width:calc(90vw - 28px);padding:22px 17px;max-height:84vh}.drink-workshop{grid-template-columns:1fr;gap:8px}.drink-preview{width:75%;max-width:280px;margin:0 auto}.drink-option-group{margin-bottom:12px}.drink-bottom{align-items:stretch;flex-direction:column}.drink-bottom>div{justify-content:flex-end}.drink-preview-caption{font-size:14px}.drink-modal h2{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.drink-steam path{animation:none;opacity:.4}.drink-coaster{animation:none}}
+
+/* Video clips are loaded on demand by the small text buttons. */
+.cat-video-stage{position:relative;width:100%;aspect-ratio:1/1;max-height:45vh;margin:10px auto 16px;overflow:hidden;border-radius:16px;background:#747a79}
+.cat-video-cover,.cat-video-screen{position:absolute;inset:0}
+.cat-video-cover svg{display:block;width:100%;height:100%;object-fit:contain}
+.cat-video-cover .cat-pose{animation:none!important}
+.cat-video-cover span{position:absolute;left:12px;right:12px;top:12px;padding:8px 10px;text-align:center;border-radius:20px;background:#fff5e4dc;color:#655244;font:15px 'KaiTi','STKaiti',cursive}
+.cat-video-screen video{display:block;width:100%;height:100%;object-fit:contain;background:#626968}
+.cat-video-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.cat-video-actions button{font-size:13px;padding:9px 12px}
+.cat-video-actions button[aria-pressed=true]{background:#684636;color:#fff9ed}
+.cat-video-actions button:focus-visible{outline:2px solid #a88359;outline-offset:2px}
+.cat-video-status{min-height:40px;text-align:center;font-size:12px;line-height:1.7;color:#8c7059;margin:12px 0 0}
+.asset-status{position:absolute;right:24px;bottom:22px;padding:8px 13px;border:1px solid #d2bea0;border-radius:999px;background:#fff8ebe8;color:#78604d;font-size:12px;pointer-events:none;z-index:3}
+.hover-label{font-size:16px;font-weight:700;line-height:1.5;padding:12px 18px;border-radius:12px;border:1px solid #e5caa4;background:#4b3528f5;box-shadow:0 5px 19px #25150e50;max-width:280px;text-align:center}
+.hover-label:before{content:'✦';color:#e9c38e;margin-right:7px}
+:root,body{background:#fff4dd}
+#app{background:#fff4dd}
+.cat-current-poster{display:block;width:100%;height:100%;object-fit:contain;background:#ece8e2}
+.cat-video-actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.cat-video-actions button{display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:5px 5px 8px;border-radius:10px;border:1px solid #d7c8b1;background:#f3e7d5;color:#705842;overflow:hidden;font-size:11px;line-height:1.4}
+.cat-video-actions button img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
+.cat-video-actions button[aria-pressed=true]{border-color:#684636}
+@media(max-width:650px){.cat-video-actions{grid-template-columns:repeat(3,minmax(0,1fr))}.hover-label{font-size:15px;padding:10px 14px}}
+.night-mode .asset-status{background:#263345e8;color:#eee4d4;border-color:#637184}
+@media(max-width:650px){.cat-video-stage{max-height:42vh}.cat-video-actions{gap:6px}.cat-video-actions button{font-size:12px;padding:8px 10px}}

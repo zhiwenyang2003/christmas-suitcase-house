@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>背景颜色核对</title>
+<style>body{font:18px sans-serif;margin:30px;background:#eee}.comparison{display:flex;width:800px;height:360px}.reference,.render{width:400px;height:360px;background:#fff4dd}canvas{display:block;width:400px;height:360px}p{white-space:pre-line}</style>
+<p>左侧：CSS 原色；右侧：Three.js 经过后期处理的背景。</p><div class="comparison"><div class="reference"></div><div class="render"></div></div><p id="result">核对中…</p>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {PageOutputPass,attachPageDepth} from '/src/pageOutputPass.js';
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setSize(400,360);renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.91;document.querySelector('.render').append(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#fff4dd');const camera=new THREE.PerspectiveCamera(40,400/360,.1,100);camera.position.z=4;
+const composer=new EffectComposer(renderer),renderPass=new RenderPass(scene,camera),output=new PageOutputPass(scene);attachPageDepth(composer,renderPass,output);composer.addPass(renderPass);composer.addPass(new UnrealBloomPass(new THREE.Vector2(400,360),.16,.32,1.02));composer.addPass(output);
+composer.render();const gl=renderer.getContext(),pixels=new Uint8Array(4);gl.readPixels(200,180,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+const expected=[255,244,221];const passed=expected.every((x,i)=>Math.abs(x-pixels[i])<=1);
+document.querySelector('#result').textContent=`${passed?'通过':'失败'}：目标 RGB(${expected.join(', ')})；画布 RGB(${Array.from(pixels).slice(0,3).join(', ')})`;
+</script></html>

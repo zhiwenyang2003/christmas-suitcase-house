@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>圣诞热饮调配预览</title>
+<style>body{min-height:100vh;display:grid;place-items:center;background:#ded2bd;margin:0;padding:16px}.review{position:relative}.close{display:none}#review-3d{width:180px;height:160px;display:block;margin:auto}</style>
+<section class="modal drink-modal review"><div class="eyebrow">A CUP OF CHRISTMAS</div><h2>圣诞热饮特调</h2><div id="drink-root"></div></section>
+<script type="module">
+import '/src/style.css';
+import * as THREE from 'three';
+import {mountDrinkPanel} from '/src/drinkPanel.js';
+import {createDrink3D} from '/src/drink3d.js';
+const drink=createDrink3D();
+mountDrinkPanel(document.querySelector('#drink-root'),{onPreview:drink.apply});
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.domElement.id='review-3d';renderer.setSize(180,160);renderer.setPixelRatio(1);renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
+document.querySelector('.drink-preview').append(renderer.domElement);
+const scene=new THREE.Scene();scene.add(drink.group);scene.add(new THREE.HemisphereLight('#fff8e6','#b49b87',2));const key=new THREE.DirectionalLight('#fff4d6',2);key.position.set(-2,4,4);scene.add(key);
+const camera=new THREE.PerspectiveCamera(37,180/160,.01,10);camera.position.set(.7,.65,1);camera.lookAt(0,.22,0);
+function frame(t){requestAnimationFrame(frame);drink.update(.016,t/1000);renderer.render(scene,camera)}requestAnimationFrame(frame);
+</script></html>
